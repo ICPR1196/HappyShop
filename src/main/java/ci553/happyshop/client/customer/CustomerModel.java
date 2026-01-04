@@ -36,31 +36,64 @@ public class CustomerModel {
 
     //SELECT productID, description, image, unitPrice,inStock quantity
     void search() throws SQLException {
-        String productId = cusView.tfId.getText().trim();
-        if(!productId.isEmpty()){
-            theProduct = databaseRW.searchByProductId(productId); //search database
-            if(theProduct != null && theProduct.getStockQuantity()>0){
-                double unitPrice = theProduct.getUnitPrice();
-                String description = theProduct.getProductDescription();
-                int stock = theProduct.getStockQuantity();
 
-                String baseInfo = String.format("Product_Id: %s\n%s,\nPrice: £%.2f", productId, description, unitPrice);
-                String quantityInfo = stock < 100 ? String.format("\n%d units left.", stock) : "";
-                displayLaSearchResult = baseInfo + quantityInfo;
-                System.out.println(displayLaSearchResult);
-            }
-            else{
-                theProduct=null;
-                displayLaSearchResult = "No Product was found with ID " + productId;
-                System.out.println("No Product was found with ID " + productId);
-            }
-        }else{
-            theProduct=null;
-            displayLaSearchResult = "Please type ProductID";
-            System.out.println("Please type ProductID.");
+        // Read user input (can be ID or keyword)
+        String keyword = cusView.tfId.getText().trim();
+
+        // Reset previous search result
+        theProduct = null;
+
+        // If input is empty, do nothing
+        if (keyword.isEmpty()) {
+            displayLaSearchResult = "Please enter a product ID or keyword";
+            updateView();
+            return;
         }
+
+        /*
+         * STEP 1: Try exact product ID search first
+         */
+        Product exactMatch = databaseRW.searchByProductId(keyword);
+
+        if (exactMatch != null && exactMatch.getStockQuantity() > 0) {
+            // Exact ID match found
+            theProduct = exactMatch;
+            imageName = exactMatch.getProductImageName();
+            displayLaSearchResult = "Product found by ID";
+
+            updateView();
+            return;
+        }
+
+        /*
+         * STEP 2: Fallback to keyword search (partial match)
+         */
+        ArrayList<Product> results = databaseRW.searchProduct(keyword);
+
+        if (results.isEmpty()) {
+            // No match at all
+            displayLaSearchResult = "No product matches \"" + keyword + "\"";
+        }
+        else {
+            // Use the first product as preview
+            theProduct = results.get(0);
+            imageName = theProduct.getProductImageName();
+
+            if (results.size() == 1) {
+                displayLaSearchResult = "1 product found";
+            } else {
+                displayLaSearchResult =
+                        results.size() + " products found (showing first match)";
+            }
+        }
+
+        // Clear receipt when switching back to search/trolley flow
+        displayTaReceipt = "";
+
         updateView();
     }
+
+
 
     void addToTrolley(){
         if(theProduct!= null){
@@ -70,7 +103,8 @@ public class CustomerModel {
             //TODO
             // 1. Merges items with the same product ID (combining their quantities).
             // 2. Sorts the products in the trolley by product ID.
-            trolley.add(theProduct);
+//            trolley.add(theProduct);
+            makeOrganizedTrolley();
             displayTaTrolley = ProductListFormatter.buildString(trolley); //build a String for trolley so that we can show it
         }
         else{
@@ -80,7 +114,16 @@ public class CustomerModel {
         displayTaReceipt=""; // Clear receipt to switch back to trolleyPage (receipt shows only when not empty)
         updateView();
     }
-
+    void makeOrganizedTrolley(){
+        for(Product p: trolley){
+            if(p.getProductId().equals(theProduct.getProductId())){
+                p.setOrderedQuantity(p.getOrderedQuantity()+theProduct.getOrderedQuantity());
+                return ;
+            }
+        }
+        Product pNew= new Product(theProduct.getProductId(), theProduct.getProductDescription(), theProduct.getProductImageName(), theProduct.getUnitPrice(), theProduct.getStockQuantity());
+        trolley.add(pNew);
+    }
     void checkOut() throws IOException, SQLException {
         if(!trolley.isEmpty()){
             // Group the products in the trolley by productId to optimize stock checking
@@ -119,10 +162,23 @@ public class CustomerModel {
                 // Add the following logic here:
                 // 1. Remove products with insufficient stock from the trolley.
                 // 2. Trigger a message window to notify the customer about the insufficient stock, rather than directly changing displayLaSearchResult.
+                for (Product p : insufficientProducts){
+                    trolley.removeIf(t ->
+                            t.getProductId().equals(p.getProductId()));
+                    //removes all products that don't have enough stock
+                }
+                RemoveProductNotifier notifier = new RemoveProductNotifier();
+                //notifies customer
+                notifier.closeNotifierWindow();
+                //close notifier window
+                notifier.showRemovalMsg(errorMsg.toString());
+                //message saying what products where removed and why
+
+                displayTaTrolley = ProductListFormatter.buildString(trolley);
+
+
                 //You can use the provided RemoveProductNotifier class and its showRemovalMsg method for this purpose.
                 //remember close the message window where appropriate (using method closeNotifierWindow() of RemoveProductNotifier class)
-                displayLaSearchResult = "Checkout failed due to insufficient stock for the following products:\n" + errorMsg.toString();
-                System.out.println("stock is not enough");
             }
         }
         else{
@@ -183,4 +239,9 @@ public class CustomerModel {
     public ArrayList<Product> getTrolley() {
         return trolley;
     }
-}
+
+
+    }
+
+
+
