@@ -1,13 +1,17 @@
 package ci553.happyshop.client.customer;
 
+import ci553.happyshop.catalogue.Product;
 import ci553.happyshop.utility.UIStyle;
 import ci553.happyshop.utility.WinPosManager;
 import ci553.happyshop.utility.WindowBounds;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.geometry.Pos;
 import javafx.scene.Node;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
+import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.*;
@@ -17,6 +21,9 @@ import javafx.stage.Stage;
 
 import java.io.IOException;
 import java.sql.SQLException;
+import java.util.List;
+import java.util.ArrayList;
+
 
 /**
  * The CustomerView is separated into two sections by a line :
@@ -45,6 +52,7 @@ public class CustomerView  {
     private Label lbProductInfo;//product text info in searchPage
     private TextArea taTrolley; //in trolley Page
     private TextArea taReceipt;//in receipt page
+    private TableView<Product> productMenuTable;
 
 
     // Holds a reference to this CustomerView window for future access and management
@@ -103,6 +111,21 @@ public class CustomerView  {
         btnAddToTrolley.setOnAction(this::buttonClicked);
         HBox hbBtns = new HBox(10, laPlaceHolder,btnSearch, btnAddToTrolley);
 
+        productMenuTable = new TableView<>();//creates table
+        productMenuTable.setSelectionModel(null);
+        productMenuTable.setFocusTraversable(false);//cant interact with table
+        TableColumn<Product, String> colId = new TableColumn<>("Product ID");
+        colId.setCellValueFactory(new PropertyValueFactory<>("proId"));//id part
+        TableColumn<Product, String> colDesc = new TableColumn<>("Description");
+        colDesc.setCellValueFactory(new PropertyValueFactory<>("proDescription"));//description part
+        colDesc.setPrefWidth(300);
+        TableColumn<Product, Double> colPrice = new TableColumn<>("Price (£)");//price part
+        colPrice.setCellValueFactory(new PropertyValueFactory<>("unitPrice"));
+        TableColumn<Product, Integer> colStock = new TableColumn<>("In Stock");//stock part
+        colStock.setCellValueFactory(new PropertyValueFactory<>("stockQuantity"));
+        productMenuTable.getColumns().addAll(colId, colDesc, colPrice, colStock);// adds parts to table
+        productMenuTable.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY);//resizes the columns
+
         ivProduct = new ImageView("imageHolder.jpg");
         ivProduct.setFitHeight(60);
         ivProduct.setFitWidth(60);
@@ -121,9 +144,16 @@ public class CustomerView  {
         vbSearchPage.setPrefWidth(COLUMN_WIDTH);
         vbSearchPage.setAlignment(Pos.TOP_CENTER);
         vbSearchPage.setStyle("-fx-padding: 15px;");
+        vbSearchPage.getChildren().add(productMenuTable);
 
         return vbSearchPage;
     }
+    public void showProducts(List<Product> products) {
+        ObservableList<Product> data =
+                FXCollections.observableArrayList(products);
+        productMenuTable.setItems(data);
+    }
+
 
     private VBox CreateTrolleyPage() {
         Label laPageTitle = new Label("🛒🛒  Trolley 🛒🛒");

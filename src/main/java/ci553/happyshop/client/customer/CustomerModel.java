@@ -33,6 +33,8 @@ public class CustomerModel {
     private String displayLaSearchResult = "No Product was searched yet"; // Label showing search result message (Search Page)
     private String displayTaTrolley = "";                                // Text area content showing current trolley items (Trolley Page)
     private String displayTaReceipt = "";// Text area content showing receipt after checkout (Receipt Page)
+    private ArrayList<Product> allProducts;
+
 
 
     //SELECT productID, description, image, unitPrice,inStock quantity
@@ -59,7 +61,9 @@ public class CustomerModel {
             theProduct = exactMatch;
             imageName = exactMatch.getProductImageName();
             displayLaSearchResult = "Product found by ID";
-
+            ArrayList<Product> singleResult = new ArrayList<>();
+            singleResult.add(exactMatch);
+            cusView.showProducts(singleResult);
             updateView();
             return;
         }
@@ -88,8 +92,12 @@ public class CustomerModel {
         // Clear receipt when customer searches again
 
         displayTaReceipt = "";
+
+        cusView.showProducts(results);
         updateView();
+
     }
+
 
     void addToTrolley(){
         if(theProduct!= null){

@@ -6,6 +6,7 @@ import java.sql.SQLException;
 public class CustomerController {
     public CustomerModel cusModel;
 
+
     public void doAction(String action) throws SQLException, IOException {
         switch (action) {
             case "Search":
@@ -23,6 +24,7 @@ public class CustomerController {
             case "OK & Close":
                 cusModel.closeReceipt();
                 break;
+
         }
     }
 
