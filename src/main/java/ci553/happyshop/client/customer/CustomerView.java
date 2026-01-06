@@ -45,19 +45,7 @@ public class CustomerView  {
     private Label lbProductInfo;//product text info in searchPage
     private TextArea taTrolley; //in trolley Page
     private TextArea taReceipt;//in receipt page
-    public TextArea taMenu; //in menu page
-    private String pendingMenuText = "";
-    public void setMenuText(String text) {
 
-        System.out.println("DEBUG: setMenuText() CALLED");
-        System.out.println("DEBUG: text length = " + text.length());
-
-        pendingMenuText = text;
-
-        if (taMenu != null) {
-            taMenu.setText(pendingMenuText);
-        }
-    }
 
     // Holds a reference to this CustomerView window for future access and management
     // (e.g., positioning the removeProductNotifier when needed).
@@ -127,15 +115,9 @@ public class CustomerView  {
         lbProductInfo.setStyle(UIStyle.labelMulLineStyle);
         HBox hbSearchResult = new HBox(5, ivProduct, lbProductInfo);
         hbSearchResult.setAlignment(Pos.CENTER_LEFT);
-        taMenu = new TextArea();
-        taMenu.setEditable(false); //cant type
-        taMenu.setFocusTraversable(false);
-        taMenu.setWrapText(true);
-        taMenu.setPrefHeight(200);
-        taMenu.setText(pendingMenuText);
-        //taMenu.setText("TEST MENU");
 
-        VBox vbSearchPage = new VBox(15, laPageTitle, hbId, hbName, hbBtns, hbSearchResult,taMenu);
+
+        VBox vbSearchPage = new VBox(15, laPageTitle, hbId, hbName, hbBtns, hbSearchResult);
         vbSearchPage.setPrefWidth(COLUMN_WIDTH);
         vbSearchPage.setAlignment(Pos.TOP_CENTER);
         vbSearchPage.setStyle("-fx-padding: 15px;");

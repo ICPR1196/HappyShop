@@ -33,7 +33,7 @@ public class CustomerModel {
     private String displayLaSearchResult = "No Product was searched yet"; // Label showing search result message (Search Page)
     private String displayTaTrolley = "";                                // Text area content showing current trolley items (Trolley Page)
     private String displayTaReceipt = "";// Text area content showing receipt after checkout (Receipt Page)
-    private ArrayList<Product> menuProducts = new ArrayList<>(); //area for product menu
+
 
     //SELECT productID, description, image, unitPrice,inStock quantity
     void search() throws SQLException {
@@ -90,47 +90,6 @@ public class CustomerModel {
         displayTaReceipt = "";
         updateView();
     }
-    //makes string showing products
-   // public void loadMenuProducts() throws SQLException {
-    //    menuProducts = databaseRW.searchProduct("%");}
-    public void loadMenuProducts() throws SQLException {
-
-        // DEBUG: prove this method is being executed
-        System.out.println("DEBUG: loadMenuProducts() CALLED");
-
-        menuProducts = databaseRW.searchProduct("%");
-
-        // DEBUG: prove how many products were loaded
-        System.out.println("DEBUG: menuProducts size = " + menuProducts.size());
-    }
-
-
-    public String getMenuText() {
-        System.out.println("DEBUG: getMenuText() CALLED");
-        System.out.println("DEBUG: menuProducts size = " + menuProducts.size());
-
-        StringBuilder menu = new StringBuilder();
-        menu.append("Product menu\n");
-        menu.append("-----------------------\n");
-
-        for (Product p : menuProducts){
-
-            menu.append(p.getProductId())
-                    .append(" - ")
-                    .append(p.getProductDescription())
-                    .append(p.getUnitPrice())
-                    .append(")");
-            if (p.getStockQuantity() == 0){
-                menu.append(" [Out of stock]");
-            }
-        menu.append("\n");
-        }
-        return menu.toString(); //for products that cant be bought
-
-    }
-
-
-
 
     void addToTrolley(){
         if(theProduct!= null){

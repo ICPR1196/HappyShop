@@ -4,7 +4,7 @@ import ci553.happyshop.storageAccess.DatabaseRW;
 import ci553.happyshop.storageAccess.DatabaseRWFactory;
 import javafx.application.Application;
 import javafx.stage.Stage;
-import java.sql.SQLException;
+
 
 /**
  * A standalone Customer Client that can be run independently without launching the full system.
@@ -36,12 +36,7 @@ public class CustomerClient extends Application {
         cusController.cusModel = cusModel;
         cusModel.cusView = cusView;
         cusModel.databaseRW = databaseRW;
-        try {
-            cusModel.loadMenuProducts();                   // gets products
-            cusView.taMenu.setText(cusModel.getMenuText()); // shows menu
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
+
 
 
         cusView.start(window);
