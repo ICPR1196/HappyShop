@@ -126,7 +126,7 @@ public class CustomerModel {
             }
         }
         Product pNew= new Product(theProduct.getProductId(), theProduct.getProductDescription(), theProduct.getProductImageName(), theProduct.getUnitPrice(), theProduct.getStockQuantity());
-        trolley.add(pNew);
+        trolley.add(pNew); // for organized trolley
     }
     void checkOut() throws IOException, SQLException {
         if(!trolley.isEmpty()){
