@@ -90,18 +90,18 @@ public class SetDatabase {
                         ")",
 
                 // Insert data into ProductTable
-                "INSERT INTO ProductTable VALUES('0001', '40 inch TV', 269.00,'0001.jpg',100)",
-                "INSERT INTO ProductTable VALUES('0002', 'DAB Radio', 29.99, '0002.jpg',100)",
-                "INSERT INTO ProductTable VALUES('0003', 'Toaster', 19.99, '0003.jpg',100)",
-                "INSERT INTO ProductTable VALUES('0004', 'Watch', 29.99, '0004.jpg',100)",
-                "INSERT INTO ProductTable VALUES('0005', 'Digital Camera', 89.99, '0005.jpg',100)",
-                "INSERT INTO ProductTable VALUES('0006', 'MP3 player', 7.99, '0006.jpg',100)",
-                "INSERT INTO ProductTable VALUES('0007', 'USB drive', 6.99, '0007.jpg',100)",
-                "INSERT INTO ProductTable VALUES('0008', 'USB2 drive', 7.99, '0008.jpg',100)",
-                "INSERT INTO ProductTable VALUES('0009', 'USB3 drive', 8.99, '0009.jpg',100)",
-                "INSERT INTO ProductTable VALUES('0010', 'USB4 drive', 9.99, '0010.jpg',100)",
-                "INSERT INTO ProductTable VALUES('0011', 'USB5 drive', 10.99, '0011.jpg',100)",
-                "INSERT INTO ProductTable VALUES('0012', 'USB6 drive', 10.99, '0011.jpg',100)",
+                "INSERT INTO ProductTable VALUES('0001', '40 inch TV', 269.00,'0001.jpg',4)",
+                "INSERT INTO ProductTable VALUES('0002', 'DAB Radio', 29.99, '0002.jpg',6)",
+                "INSERT INTO ProductTable VALUES('0003', 'Toaster', 19.99, '0003.jpg',10)",
+                "INSERT INTO ProductTable VALUES('0004', 'Watch', 29.99, '0004.jpg',2)",
+                "INSERT INTO ProductTable VALUES('0005', 'Digital Camera', 89.99, '0005.jpg',5)",
+                "INSERT INTO ProductTable VALUES('0006', 'MP3 player', 7.99, '0006.jpg',15)",
+                "INSERT INTO ProductTable VALUES('0007', 'USB drive', 6.99, '0007.jpg',7)",
+                "INSERT INTO ProductTable VALUES('0008', 'USB2 drive', 7.99, '0008.jpg',7)",
+                "INSERT INTO ProductTable VALUES('0009', 'USB3 drive', 8.99, '0009.jpg',7)",
+                "INSERT INTO ProductTable VALUES('0010', 'USB4 drive', 9.99, '0010.jpg',7)",
+                "INSERT INTO ProductTable VALUES('0011', 'USB5 drive', 10.99, '0011.jpg',7)",
+                "INSERT INTO ProductTable VALUES('0012', 'USB6 drive', 10.99, '0011.jpg',7)",
         };
 
         try (Connection connection = DriverManager.getConnection(dbURL)) {

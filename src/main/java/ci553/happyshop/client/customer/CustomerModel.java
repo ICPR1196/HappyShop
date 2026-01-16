@@ -97,8 +97,16 @@ public class CustomerModel {
         updateView();
 
     }
-
-
+    //sets the product currently selected by customer
+    public void selectProduct(Product product){
+        this.theProduct = product;
+    }
+    //checks if a product can be added to trolley
+    public boolean canAddProduct(Product product){
+        return product.getOrderedQuantity() < product.getStockQuantity();
+        //orderedquantity = how many the customer has added
+        //stockquantity = how many in stock
+    }
     void addToTrolley(){
         if(theProduct!= null){
 
@@ -118,16 +126,23 @@ public class CustomerModel {
         displayTaReceipt=""; // Clear receipt to switch back to trolleyPage (receipt shows only when not empty)
         updateView();
     }
-    void makeOrganizedTrolley(){
+    void makeOrganizedTrolley(){//code for both organised trolley and stock validation(doesnt modify trolley)
+        if (!canAddProduct(theProduct)){
+            return;//stock validation
+        }
         for(Product p: trolley){
             if(p.getProductId().equals(theProduct.getProductId())){
-                p.setOrderedQuantity(p.getOrderedQuantity()+theProduct.getOrderedQuantity());
+                p.setOrderedQuantity(
+                        p.getOrderedQuantity()+theProduct.getOrderedQuantity()
+                );
                 return ;
             }
         }
-        Product pNew= new Product(theProduct.getProductId(), theProduct.getProductDescription(), theProduct.getProductImageName(), theProduct.getUnitPrice(), theProduct.getStockQuantity());
+        Product pNew= new Product
+                (theProduct.getProductId(), theProduct.getProductDescription(), theProduct.getProductImageName(), theProduct.getUnitPrice(), theProduct.getStockQuantity());
         trolley.add(pNew); // for organized trolley
     }
+
     void checkOut() throws IOException, SQLException {
         if(!trolley.isEmpty()){
             // Group the products in the trolley by productId to optimize stock checking

@@ -1,17 +1,11 @@
 ----------------------------------------------------------------
-
-
-
-Sun Jan 04 23:06:58 CET 2026:
-Booting Derby version The Apache Software Foundation - Apache Derby - 10.16.1.1 - (1901046): instance a816c00e-019b-8b0c-9ba1-00001d082530 
-
-
-
-on database directory C:\Users\isaac\IdeaProjects\HappyShop\happyShopDB with class loader jdk.internal.loader.ClassLoaders$AppClassLoader@1e80bfe8 
-Loaded from file:/C:/Users/isaac/.m2/repository/org/apache/derby/derby/10.16.1.1/derby-10.16.1.1.jar
+Fri Jan 16 02:36:18 GMT 2026:
+Booting Derby version The Apache Software Foundation - Apache Derby - 10.16.1.1 - (1901046): instance a816c00e-019b-c4a9-23a9-000006ba1ae8 
+on database directory C:\Users\Isaac Carlos Perez R\IdeaProjects\HappyShop\happyShopDB with class loader jdk.internal.loader.ClassLoaders$AppClassLoader@1e80bfe8 
+Loaded from file:/C:/Users/Isaac%20Carlos%20Perez%20R/.m2/repository/org/apache/derby/derby/10.16.1.1/derby-10.16.1.1.jar
 java.vendor=Microsoft
 java.runtime.version=21.0.9+10-LTS
-user.dir=C:\Users\isaac\IdeaProjects\HappyShop
+user.dir=C:\Users\Isaac Carlos Perez R\IdeaProjects\HappyShop
 os.name=Windows 10
 os.arch=amd64
 os.version=10.0

@@ -4,6 +4,7 @@ import ci553.happyshop.catalogue.Product;
 
 import java.sql.*;
 import java.util.ArrayList;
+import java.util.List;
 import java.util.concurrent.locks.Lock;
 import java.util.concurrent.locks.ReentrantLock;
 
@@ -342,5 +343,6 @@ public class DerbyRW implements DatabaseRW {
             lock.unlock(); // Always release the lock after the operation
         }
     }
+
 
 }
